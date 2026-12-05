@@ -92,7 +92,7 @@ export default function App() {
    {editId   ? (
    <button className="border border-bs-red-800 px-4 py-2 me-3 rounded-2xl" onClick={editUser}>edit</button>
    ): (
-   <button className="border border-bs-red-800 px-4 py-2 me-3 rounded-2xl" onClick={addUser}>Add</button>
+   <button className="border border-bs-red-800 px-4 py-2 me-3 rounded-2xl" onClick={addUser}>add button</button>
    )}
       
       <ul>

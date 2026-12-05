@@ -8,11 +8,11 @@ export default function Home() {
   return (
     <div>
 
-        <h2 className="text-3xl">Home Component and Posts</h2>
+        <h2 className="text-3xl">Home Component and Posts Salom hammaga yangi git hub</h2>
 
         <ul>
             {data.map((post)=>(
-                <li key={post.id}> {post.id} --- {post.title} --- {post.body}</li>
+                <li key={post.id}> {post.id} --- {post.title} --- {post.body}  </li>
             ))}
         </ul>
       
