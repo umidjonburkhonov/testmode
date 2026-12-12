@@ -1,32 +1,28 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
+import useTodos from "./useTodos";
 
 export default function App() {
-  const [todos, setTodos] = useState([]);
-  const [text, setText] = useState("");
-  function load() {
-    axios.get(
-        "https://hello-world-2fc07-default-rtdb.asia-southeast1.firebasedatabase.app/todos.json"
-      )
-      .then((res) => {
-        const data = res.data;
-        const todos = [];
-        for (const key in data) {
-          todos.push({ id: key, text: data[key].text });
-        }
-        setTodos(todos);
-      });
-  }
-  useEffect(() => {
-    load();
-  }, []);
+  const { todos, text, setText, addTodo, delTodo } = useTodos();
 
   return (
     <div>
-      <form action="">
-        <input type="text" />
-        <input type="text" />
+      <form onSubmit={addTodo}>
+        <input
+          type="text"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Добавить что-нибудь"
+        />
+        <button type="submit">Добавить</button>
       </form>
+
+      <ul>
+        {todos.map((todo) => (
+          <li key={todo.id}>
+            {todo.text}
+            <button onClick={() => delTodo(todo.id)}>Удалить</button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
