@@ -10,7 +10,7 @@ export default function App() {
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Добавить что-нибудь"
+          placeholder="Чего либо добавить"
         />
         <button type="submit">Добавить</button>
       </form>
